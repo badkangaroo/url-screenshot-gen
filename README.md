@@ -1,7 +1,7 @@
 # URL Screen Snapper
 
-![License](https://img.shields.io/github/license/alexokita/url-screenshot-gen)
-![Stars](https://img.shields.io/github/stars/alexokita/url-screenshot-gen?style=social)
+![License](https://img.shields.io/github/license/badkangaroo/url-screenshot-gen)
+![Stars](https://img.shields.io/github/stars/badkangaroo/url-screenshot-gen?style=social)
 ![PRs Welcome](https://img.shields.io/badge/PRs-welcome-brightgreen.svg)
 
 Capture screenshots of URLs found in markdown links and insert image references automatically. Available as both a **VSCode extension** and an **Obsidian plugin**.
