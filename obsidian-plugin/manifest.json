@@ -1,0 +1,9 @@
+{
+  "id": "url-screen-snapper",
+  "name": "URL Screen Snapper",
+  "version": "0.1.0",
+  "minAppVersion": "1.5.0",
+  "description": "Right-click a markdown link to capture a screenshot of the URL and insert it as an image reference.",
+  "author": "alexokita",
+  "isDesktopOnly": true
+}

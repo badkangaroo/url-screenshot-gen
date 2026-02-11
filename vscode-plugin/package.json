@@ -1,0 +1,93 @@
+{
+  "name": "urlscreensnapper",
+  "displayName": "URL Screen Snapper",
+  "description": "Right-click a markdown link to capture a screenshot of the URL and insert it as an image reference.",
+  "version": "0.1.0",
+  "publisher": "alexokita",
+  "engines": {
+    "vscode": "^1.80.0"
+  },
+  "categories": [
+    "Other"
+  ],
+  "activationEvents": [],
+  "main": "./out/extension.js",
+  "contributes": {
+    "commands": [
+      {
+        "command": "urlScreenSnapper.captureScreenshot",
+        "title": "URL Screen Snapper: Capture Screenshot"
+      }
+    ],
+    "menus": {
+      "editor/context": [
+        {
+          "command": "urlScreenSnapper.captureScreenshot",
+          "when": "editorTextFocus && resourceExtname == .md",
+          "group": "urlScreenSnapper"
+        }
+      ]
+    },
+    "configuration": {
+      "title": "URL Screen Snapper",
+      "properties": {
+        "urlScreenSnapper.viewport": {
+          "type": "object",
+          "default": {
+            "width": 1600,
+            "height": 1200
+          },
+          "description": "Viewport dimensions for the full-size screenshot.",
+          "properties": {
+            "width": { "type": "number" },
+            "height": { "type": "number" }
+          }
+        },
+        "urlScreenSnapper.thumbnails": {
+          "type": "array",
+          "default": [
+            { "width": 640, "height": 480, "suffix": "-640x480" },
+            { "width": 96, "height": 64, "suffix": "-96x64" }
+          ],
+          "description": "List of thumbnail sizes to generate after the full screenshot.",
+          "items": {
+            "type": "object",
+            "properties": {
+              "width": { "type": "number" },
+              "height": { "type": "number" },
+              "suffix": { "type": "string" }
+            }
+          }
+        },
+        "urlScreenSnapper.format": {
+          "type": "string",
+          "default": "png",
+          "enum": ["png", "webp", "jpeg"],
+          "description": "Image format for screenshots."
+        },
+        "urlScreenSnapper.timeout": {
+          "type": "number",
+          "default": 30000,
+          "description": "Navigation timeout in milliseconds."
+        }
+      }
+    }
+  },
+  "scripts": {
+    "vscode:prepublish": "npm run compile",
+    "compile": "tsc -p ./",
+    "watch": "tsc -watch -p ./",
+    "lint": "eslint src --ext ts",
+    "package": "npx @vscode/vsce package --no-dependencies"
+  },
+  "devDependencies": {
+    "@types/node": "^20.11.0",
+    "@types/vscode": "^1.80.0",
+    "typescript": "^5.3.0",
+    "@vscode/vsce": "^2.22.0"
+  },
+  "dependencies": {
+    "puppeteer": "^21.7.0",
+    "sharp": "^0.33.2"
+  }
+}
