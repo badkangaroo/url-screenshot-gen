@@ -1,0 +1,34 @@
+# Node.js
+**/node_modules/
+**/npm-debug.log*
+**/yarn-debug.log*
+**/yarn-error.log*
+**/.pnpm-debug.log*
+**/bun.lockb
+**/bun.lock
+node_modules/
+
+# Build outputs
+/vscode-plugin/out/
+/vscode-plugin/node_modules/
+/obsidian-plugin/main.js
+/obsidian-plugin/node_modules/
+
+# OS files
+.DS_Store
+Thumbs.db
+
+# IDEs/Tools
+.vscode/
+.idea/
+.orchids/
+
+# Plugin specific ignored
+**/*.vsix
+**/.urlScreenSnapper
+**/out/
+**/dist/
+**/main.js
+**/styles.css
+!obsidian-plugin/src/**
+!vscode-plugin/src/**
